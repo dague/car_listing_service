@@ -1,0 +1,26 @@
+services:
+  test-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: car_listing_test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    volumes:
+      - ./bot:/opt/bot:ro
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@test-db:5432/car_listing_test
+      SECRET_KEY: test-secret-key
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: admin
+      SCRAPER_ENABLED: "false"
+      PYTHONPATH: /app:/opt/bot
+    depends_on:
+      - test-db
+    command: ["sh", "-c", "pip install --quiet openai && pytest -v --tb=short"]

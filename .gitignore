@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Environment
+.env
+
+# IDE
+.idea/
+.vscode/
+.claude/
+
+# Docker
+pg_data/
+
+# Node (для фронтенда, этап 4)
+node_modules/
+dist/
+
+# OS
+.DS_Store
+
+# anzhu
+plan/
+openai/
